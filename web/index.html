@@ -38,7 +38,7 @@
       <div class="chat-list" id="chatList"><div class="empty-note">Пока нет чатов. Здесь появятся реальные диалоги после подключения сервера.</div></div>
       <div class="chat-panel glass" id="chatPanel">
         <div class="chat-panel-head"><button class="back-btn" id="backChats">‹</button><div class="avatar grad-a">V</div><div><b>Новый диалог</b><small>Локальный интерфейс</small></div></div>
-        <div class="messages" id="messages"><div class="empty-note">Для переписки с другими людьми нужен сервер VIBEKO.</div></div><div class="bubble outgoing">Всё отлично, делаю VIBEKO ✨ <small>19:41</small></div><div class="bubble incoming">Залетаешь сегодня в игру? <small>19:42</small></div></div>
+        <div class="messages" id="messages"><div class="empty-note">Для переписки с другими людьми нужен сервер VIBEKO.</div></div></div>
         <form class="composer" id="messageForm"><input id="messageInput" placeholder="Сообщение..." autocomplete="off"><button class="send-btn" aria-label="Отправить">↑</button></form>
       </div>
     </section>
@@ -89,8 +89,9 @@
       <label>Username<input id="regUsername" type="text" placeholder="username" minlength="3" maxlength="24" autocomplete="username" required></label>
       <label>Отображаемый ник<input id="regNickname" type="text" placeholder="Твой ник" maxlength="32" required></label>
       <label>Пароль<input id="regPassword" type="password" placeholder="Минимум 8 символов" minlength="8" autocomplete="new-password" required></label>
-      <button class="auth-submit" type="submit">Создать аккаунт</button>
-      <small class="auth-warning">Важно: это пока локальная регистрация на этом устройстве. Подтверждение почты и вход с других устройств появятся после подключения защищённого сервера.</small>
+      <label>Повторите пароль<input id="regPasswordConfirm" type="password" placeholder="Повторите пароль" minlength="8" autocomplete="new-password" required></label>
+      <button class="auth-submit" type="submit">Зарегистрироваться</button>
+      <small class="auth-warning">Сейчас создаётся локальный профиль на этом устройстве. Письмо с кодом подтверждения пока не отправляется: для настоящего подтверждения email нужен подключённый почтовый сервер.</small>
     </form>
   </section>
   <script src="app.js"></script>
