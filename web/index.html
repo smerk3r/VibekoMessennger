@@ -20,13 +20,7 @@
 
     <section class="view active" id="homeView">
       <div class="greeting"><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h1>Главная<span class="blue-dot">.</span></h1><p>Общайся, играй и находи своих.</p></div>
-      <div class="stories-row">
-        <button class="story add-story"><span class="story-ring">＋</span><small>Добавить</small></button>
-        <button class="story"><span class="story-ring grad-a">M</span><small>mason</small></button>
-        <button class="story"><span class="story-ring grad-b">A</span><small>alex</small></button>
-        <button class="story"><span class="story-ring grad-c">K</span><small>kirill</small></button>
-        <button class="story"><span class="story-ring grad-d">L</span><small>luna</small></button>
-      </div>
+      <div class="stories-row" id="storiesRow"><div class="empty-note">Здесь появятся истории твоих друзей после регистрации.</div></div>
       <article class="feature-card glass">
         <div class="feature-top"><span class="pill">VIBEKO COMMUNITY</span><span class="live"><i></i> LIVE</span></div>
         <h2>Всё начинается<br>с общения.</h2>
@@ -34,31 +28,17 @@
         <button class="primary-btn" data-go="communities">Открыть сообщества <span>↗</span></button>
         <div class="orb orb-one"></div><div class="orb orb-two"></div>
       </article>
-      <div class="section-heading"><h2>Активность</h2><button class="text-btn">Все</button></div>
-      <article class="feed-card glass">
-        <div class="feed-head"><div class="avatar grad-b">A</div><div class="feed-user"><b>alex.exe</b><span>@alexexe · 12 мин назад</span></div><button class="dots">•••</button></div>
-        <p>Сегодня собираем пати? 🎮 Кто залетает вечером?</p>
-        <div class="feed-actions"><button>♡ <span>24</span></button><button>▢ <span>8</span></button><button>↗</button></div>
-      </article>
-      <article class="feed-card glass">
-        <div class="feed-head"><div class="avatar grad-c">K</div><div class="feed-user"><b>kirill</b><span>@k1rill · 1 ч назад</span></div><button class="dots">•••</button></div>
-        <p>Добро пожаловать в VIBEKO! ✨ Здесь будет всё для вашего комьюнити.</p>
-        <div class="feed-actions"><button>♡ <span>41</span></button><button>▢ <span>12</span></button><button>↗</button></div>
-      </article>
+      <div class="section-heading"><h2>Активность</h2></div>
+      <article class="feed-card glass empty-feed"><b>Лента пока пуста</b><p>Когда появятся реальные пользователи и публикации, они будут отображаться здесь.</p></article>
     </section>
 
     <section class="view" id="chatsView">
       <div class="page-title"><div class="eyebrow">НА СВЯЗИ</div><h1>Сообщения<span class="blue-dot">.</span></h1></div>
       <label class="search glass"><span>⌕</span><input id="chatSearch" placeholder="Поиск чатов"></label>
-      <div class="chat-list" id="chatList">
-        <button class="chat-item"><span class="avatar grad-a">M<i class="online"></i></span><span class="chat-copy"><b>mason</b><small>Залетаешь сегодня в игру?</small></span><span class="chat-meta">19:42 <em>2</em></span></button>
-        <button class="chat-item"><span class="avatar grad-b">A<i class="online"></i></span><span class="chat-copy"><b>alex.exe</b><small>Ахах, отлично получилось</small></span><span class="chat-meta">18:10</span></button>
-        <button class="chat-item"><span class="avatar grad-c">K</span><span class="chat-copy"><b>Команда VIBEKO</b><small>kirill: обновил дизайн</small></span><span class="chat-meta">Вчера</span></button>
-        <button class="chat-item"><span class="avatar grad-d">L</span><span class="chat-copy"><b>luna</b><small>Отправила фотографию</small></span><span class="chat-meta">Пн</span></button>
-      </div>
+      <div class="chat-list" id="chatList"><div class="empty-note">Пока нет чатов. Здесь появятся реальные диалоги после подключения сервера.</div></div>
       <div class="chat-panel glass" id="chatPanel">
-        <div class="chat-panel-head"><button class="back-btn" id="backChats">‹</button><div class="avatar grad-a">M</div><div><b>mason</b><small>в сети</small></div></div>
-        <div class="messages" id="messages"><div class="bubble incoming">Йо! Как дела? <small>19:40</small></div><div class="bubble outgoing">Всё отлично, делаю VIBEKO ✨ <small>19:41</small></div><div class="bubble incoming">Залетаешь сегодня в игру? <small>19:42</small></div></div>
+        <div class="chat-panel-head"><button class="back-btn" id="backChats">‹</button><div class="avatar grad-a">V</div><div><b>Новый диалог</b><small>Локальный интерфейс</small></div></div>
+        <div class="messages" id="messages"><div class="empty-note">Для переписки с другими людьми нужен сервер VIBEKO.</div></div><div class="bubble outgoing">Всё отлично, делаю VIBEKO ✨ <small>19:41</small></div><div class="bubble incoming">Залетаешь сегодня в игру? <small>19:42</small></div></div>
         <form class="composer" id="messageForm"><input id="messageInput" placeholder="Сообщение..." autocomplete="off"><button class="send-btn" aria-label="Отправить">↑</button></form>
       </div>
     </section>
@@ -88,7 +68,7 @@
       </div>
       <div class="profile-info"><div class="profile-name" id="profileNickname">smerk3r <span class="owner-badge">✦ OWNER</span></div><div class="profile-handle" id="profileUsername">@smerk3r</div><p id="profileBio">Создатель VIBEKO. Добро пожаловать!</p><div class="profile-email" id="profileEmail"></div></div>
       <div class="stats glass"><div><b>128</b><small>Друзья</small></div><div><b>24</b><small>Публикации</small></div><div><b>8</b><small>Достижения</small></div></div>
-      <article class="owner-panel glass"><div><span class="owner-icon">✦</span><div><b>Панель OWNER</b><small>Управление платформой</small></div></div><button>Открыть ↗</button></article>
+      <article class="owner-panel glass"><div><span class="owner-icon">✦</span><div><b>Панель OWNER</b><small>Управление платформой</small></div></div><button id="ownerPanelBtn">Открыть ↗</button></article>
       <article class="settings-card glass"><b>Настройки аккаунта</b><button class="setting-row" id="editAccount">Личные данные <i>›</i></button><button class="setting-row" id="editBio">Описание профиля <i>›</i></button><button class="setting-row" id="toggleThemeSetting">Тема оформления <i id="themeValue">Системная</i></button><button class="setting-row" id="resetSettings">Сбросить настройки <i>›</i></button></article>
     </section>
 
@@ -100,6 +80,19 @@
       <button class="tab" data-tab="profile"><span>◉</span><small>Профиль</small></button>
     </nav>
   </main>
+  <section class="auth-screen" id="authScreen">
+    <form class="auth-card glass" id="registerForm">
+      <div class="auth-brand"><span class="brand-icon">V</span><b>VIBEKO</b></div>
+      <div class="eyebrow">СОЗДАЙ СВОЙ АККАУНТ</div><h1>Добро пожаловать.</h1>
+      <p>Регистрация в тестовой версии приложения.</p>
+      <label>Электронная почта<input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email" required></label>
+      <label>Username<input id="regUsername" type="text" placeholder="username" minlength="3" maxlength="24" autocomplete="username" required></label>
+      <label>Отображаемый ник<input id="regNickname" type="text" placeholder="Твой ник" maxlength="32" required></label>
+      <label>Пароль<input id="regPassword" type="password" placeholder="Минимум 8 символов" minlength="8" autocomplete="new-password" required></label>
+      <button class="auth-submit" type="submit">Создать аккаунт</button>
+      <small class="auth-warning">Важно: это пока локальная регистрация на этом устройстве. Подтверждение почты и вход с других устройств появятся после подключения защищённого сервера.</small>
+    </form>
+  </section>
   <script src="app.js"></script>
 </body>
 </html>
