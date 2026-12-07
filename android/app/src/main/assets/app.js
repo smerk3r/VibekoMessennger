@@ -1,5 +1,5 @@
 "use strict";
-const ACCOUNT_KEY="vibeko.account.v2";
+const ACCOUNT_KEY="vibeko.account.v3";
 const MESSAGE_KEY="vibeko.messages.v2";
 const defaults={email:"",username:"",nickname:"",bio:"",theme:"light",language:"ru",notifications:true,registered:false};
 let account={...defaults};
@@ -9,7 +9,7 @@ function persist(){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));ren
 function renderAccount(){
  if(account.registered){
   $("profileNickname").textContent=account.nickname;
-  const badge=document.createElement("span");badge.className="owner-badge";badge.textContent="✦ OWNER";$("profileNickname").append(" ",badge);
+  if(account.username.toLowerCase()==="smerk3r"){const badge=document.createElement("span");badge.className="owner-badge";badge.textContent="✦ OWNER";$("profileNickname").append(" ",badge);}
   $("profileUsername").textContent="@"+account.username;
   $("profileBio").textContent=account.bio||"Профиль VIBEKO";
   $("profileEmail").textContent="✉ "+account.email;
@@ -18,7 +18,7 @@ function renderAccount(){
  document.documentElement.dataset.theme=account.theme==="dark"?"dark":"light";
  $("themeToggle").textContent=account.theme==="dark"?"☼":"◐";
  $("themeValue").textContent=account.theme==="dark"?"Тёмная":"Светлая";
- $("authScreen").classList.toggle("visible",!account.registered);
+ const needsRegistration=!account.registered;$("authScreen").classList.toggle("visible",needsRegistration);document.body.classList.toggle("auth-required",needsRegistration);
 }
 function showView(name){
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===name));
@@ -27,13 +27,14 @@ function showView(name){
 }
 $("registerForm").addEventListener("submit",e=>{
  e.preventDefault();
- const email=$("regEmail").value.trim().toLowerCase(),username=$("regUsername").value.trim().replace(/^@/,""),nickname=$("regNickname").value.trim(),password=$("regPassword").value;
+ const email=$("regEmail").value.trim().toLowerCase(),username=$("regUsername").value.trim().replace(/^@/,""),nickname=$("regNickname").value.trim(),password=$("regPassword").value,passwordConfirm=$("regPasswordConfirm").value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Проверь адрес электронной почты.");return;}
  if(!/^[a-zA-Z0-9_.]{3,24}$/.test(username)){alert("Username должен содержать 3–24 символа: латиница, цифры, _ или .");return;}
  if(password.length<8){alert("Пароль должен быть не короче 8 символов.");return;}
- // Password is deliberately not saved in local storage. Real authentication requires a secure server.
+ if(password!==passwordConfirm){alert("Пароли не совпадают. Проверь оба поля.");return;}
+ // Passwords are deliberately not saved in local storage. Real authentication and email verification require a secure server.
  account={...account,email,username,nickname,bio:"",registered:true};
- $("regPassword").value="";persist();alert("Локальный профиль создан! Для реальных аккаунтов и входа с других устройств нужен сервер VIBEKO.");
+ $("regPassword").value="";$("regPasswordConfirm").value="";persist();alert("Профиль создан на этом устройстве. Подтверждение email пока недоступно — почтовый сервер ещё не подключён.");
 });
 function editAccount(){
  const email=prompt("Почта:",account.email);if(email===null)return;
