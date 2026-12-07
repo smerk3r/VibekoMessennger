@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(vibeko_native LANGUAGES CXX)
+add_library(vibeko_native STATIC src/native_core.cpp)
+target_compile_features(vibeko_native PUBLIC cxx_std_17)
+target_include_directories(vibeko_native PUBLIC include)
