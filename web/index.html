@@ -83,13 +83,13 @@
 
     <section class="view" id="profileView">
       <div class="profile-cover">
-        <div class="cover-glow"></div><button class="edit-btn">Изменить</button>
+        <div class="cover-glow"></div><button class="edit-btn" id="editProfile">Изменить</button>
         <div class="profile-avatar">S<span class="online-dot"></span></div>
       </div>
-      <div class="profile-info"><div class="profile-name">smerk3r <span class="owner-badge">✦ OWNER</span></div><div class="profile-handle">@smerk3r</div><p>Создатель VIBEKO. Добро пожаловать!</p></div>
+      <div class="profile-info"><div class="profile-name" id="profileNickname">smerk3r <span class="owner-badge">✦ OWNER</span></div><div class="profile-handle" id="profileUsername">@smerk3r</div><p id="profileBio">Создатель VIBEKO. Добро пожаловать!</p><div class="profile-email" id="profileEmail"></div></div>
       <div class="stats glass"><div><b>128</b><small>Друзья</small></div><div><b>24</b><small>Публикации</small></div><div><b>8</b><small>Достижения</small></div></div>
       <article class="owner-panel glass"><div><span class="owner-icon">✦</span><div><b>Панель OWNER</b><small>Управление платформой</small></div></div><button>Открыть ↗</button></article>
-      <article class="settings-card glass"><b>Настройки аккаунта</b><span>Личные данные <i>›</i></span><span>Безопасность <i>›</i></span><span>Внешний вид <i>›</i></span></article>
+      <article class="settings-card glass"><b>Настройки аккаунта</b><button class="setting-row" id="editAccount">Личные данные <i>›</i></button><button class="setting-row" id="editBio">Описание профиля <i>›</i></button><button class="setting-row" id="toggleThemeSetting">Тема оформления <i id="themeValue">Системная</i></button><button class="setting-row" id="resetSettings">Сбросить настройки <i>›</i></button></article>
     </section>
 
     <nav class="tabbar glass" aria-label="Основная навигация">
