@@ -1,50 +1,68 @@
-// VIBEKO local profile persistence. Data is saved in this browser on this device.
-const STORAGE_KEY = "vibeko.account.v1";
-const defaults = { email:"", username:"smerk3r", nickname:"smerk3r", bio:"Создатель VIBEKO. Добро пожаловать!", theme:"light", language:"ru", notifications:true };
-let account;
-try { account = {...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")}; }
-catch { account = {...defaults}; }
-function saveAccount(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(account)); renderAccount(); }
+"use strict";
+const ACCOUNT_KEY="vibeko.account.v2";
+const MESSAGE_KEY="vibeko.messages.v2";
+const defaults={email:"",username:"",nickname:"",bio:"",theme:"light",language:"ru",notifications:true,registered:false};
+let account={...defaults};
+try{account={...defaults,...JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"{}")};}catch{}
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));renderAccount();}
 function renderAccount(){
-  const nickname=document.getElementById("profileNickname");
-  nickname.innerHTML="";
-  nickname.append(document.createTextNode(account.nickname+" "));
-  const badge=document.createElement("span"); badge.className="owner-badge"; badge.textContent="✦ OWNER"; nickname.append(badge);
-  document.getElementById("profileUsername").textContent="@"+account.username;
-  document.getElementById("profileBio").textContent=account.bio;
-  document.getElementById("profileEmail").textContent=account.email ? "✉ "+account.email : "Почта не указана";
-  document.querySelectorAll(".mini-avatar,.profile-avatar").forEach(el=>{ if(el.classList.contains("mini-avatar")) el.textContent=(account.nickname[0]||"V").toUpperCase(); else el.firstChild.textContent=(account.nickname[0]||"V").toUpperCase(); });
-  document.documentElement.dataset.theme=account.theme==="dark"?"dark":"light";
-  document.getElementById("themeToggle").textContent=account.theme==="dark"?"☼":"◐";
-  document.getElementById("themeValue").textContent=account.theme==="dark"?"Тёмная":"Светлая";
+ if(account.registered){
+  $("profileNickname").textContent=account.nickname;
+  const badge=document.createElement("span");badge.className="owner-badge";badge.textContent="✦ OWNER";$("profileNickname").append(" ",badge);
+  $("profileUsername").textContent="@"+account.username;
+  $("profileBio").textContent=account.bio||"Профиль VIBEKO";
+  $("profileEmail").textContent="✉ "+account.email;
+  document.querySelectorAll(".mini-avatar,.profile-avatar").forEach(el=>{const initial=(account.nickname[0]||"V").toUpperCase();if(el.classList.contains("mini-avatar"))el.textContent=initial;else el.firstChild.textContent=initial;});
+ }
+ document.documentElement.dataset.theme=account.theme==="dark"?"dark":"light";
+ $("themeToggle").textContent=account.theme==="dark"?"☼":"◐";
+ $("themeValue").textContent=account.theme==="dark"?"Тёмная":"Светлая";
+ $("authScreen").classList.toggle("visible",!account.registered);
 }
+function showView(name){
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===name));
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name+"View"));
+ $("chatPanel").classList.remove("open");$("chatList").classList.remove("hidden");
+}
+$("registerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("regEmail").value.trim().toLowerCase(),username=$("regUsername").value.trim().replace(/^@/,""),nickname=$("regNickname").value.trim(),password=$("regPassword").value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Проверь адрес электронной почты.");return;}
+ if(!/^[a-zA-Z0-9_.]{3,24}$/.test(username)){alert("Username должен содержать 3–24 символа: латиница, цифры, _ или .");return;}
+ if(password.length<8){alert("Пароль должен быть не короче 8 символов.");return;}
+ // Password is deliberately not saved in local storage. Real authentication requires a secure server.
+ account={...account,email,username,nickname,bio:"",registered:true};
+ $("regPassword").value="";persist();alert("Локальный профиль создан! Для реальных аккаунтов и входа с других устройств нужен сервер VIBEKO.");
+});
 function editAccount(){
-  const email=prompt("Почта (email):",account.email); if(email===null)return;
-  const username=prompt("Уникальный username без @:",account.username); if(username===null)return;
-  const nickname=prompt("Отображаемый ник:",account.nickname); if(nickname===null)return;
-  if(username.trim() && /^[a-zA-Z0-9_.]{3,24}$/.test(username.trim())){
-    account.email=email.trim(); account.username=username.trim(); account.nickname=nickname.trim()||username.trim(); saveAccount();
-  } else alert("Username: 3–24 символа, только латиница, цифры, _ и .");
+ const email=prompt("Почта:",account.email);if(email===null)return;
+ const username=prompt("Username без @:",account.username);if(username===null)return;
+ const nickname=prompt("Отображаемый ник:",account.nickname);if(nickname===null)return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){alert("Некорректная почта.");return;}
+ if(!/^[a-zA-Z0-9_.]{3,24}$/.test(username.trim())){alert("Некорректный username.");return;}
+ account.email=email.trim();account.username=username.trim();account.nickname=nickname.trim()||username.trim();persist();
 }
-document.getElementById("editProfile").addEventListener("click",editAccount);
-document.getElementById("editAccount").addEventListener("click",editAccount);
-document.getElementById("editBio").addEventListener("click",()=>{const v=prompt("Описание профиля:",account.bio);if(v!==null){account.bio=v.trim();saveAccount();}});
-document.getElementById("toggleThemeSetting").addEventListener("click",()=>{account.theme=account.theme==="dark"?"light":"dark";saveAccount();});
-document.getElementById("resetSettings").addEventListener("click",()=>{if(confirm("Сбросить профиль и настройки на этом устройстве?")){account={...defaults};saveAccount();}});
-document.getElementById("themeToggle").addEventListener("click",()=>{account.theme=account.theme==="dark"?"light":"dark";saveAccount();});
-renderAccount();
-
-const tabs=[...document.querySelectorAll(".tab")],views=[...document.querySelectorAll(".view")];
-function showView(name){tabs.forEach(t=>t.classList.toggle("active",t.dataset.tab===name));views.forEach(v=>v.classList.toggle("active",v.id===name+"View"));document.getElementById("chatPanel")?.classList.remove("open");document.getElementById("chatList")?.classList.remove("hidden");}
-tabs.forEach(t=>t.addEventListener("click",()=>showView(t.dataset.tab)));
+$("editProfile").addEventListener("click",editAccount);
+$("editAccount").addEventListener("click",editAccount);
+$("editBio").addEventListener("click",()=>{const v=prompt("Описание профиля:",account.bio);if(v!==null){account.bio=v.trim();persist();}});
+function toggleTheme(){account.theme=account.theme==="dark"?"light":"dark";persist();}
+$("toggleThemeSetting").addEventListener("click",toggleTheme);$("themeToggle").addEventListener("click",toggleTheme);
+$("resetSettings").addEventListener("click",()=>{if(confirm("Удалить локальный профиль и настройки?")){localStorage.removeItem(ACCOUNT_KEY);account={...defaults};renderAccount();}});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showView(t.dataset.tab)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
-document.querySelectorAll(".chat-item").forEach(item=>item.addEventListener("click",()=>{document.getElementById("chatPanel").classList.add("open");document.getElementById("chatList").classList.add("hidden");}));
-document.getElementById("backChats").addEventListener("click",()=>{document.getElementById("chatPanel").classList.remove("open");document.getElementById("chatList").classList.remove("hidden");});
-const MESSAGE_KEY="vibeko.messages.mason.v1";
-let savedMessages=[];try{savedMessages=JSON.parse(localStorage.getItem(MESSAGE_KEY)||"[]");}catch{savedMessages=[];}
-function appendMessage(text,time){const bubble=document.createElement("div");bubble.className="bubble outgoing";bubble.textContent=text;const stamp=document.createElement("small");stamp.textContent=time;bubble.append(stamp);document.getElementById("messages").append(bubble);}
-savedMessages.forEach(m=>appendMessage(m.text,m.time));
-document.getElementById("messageForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;const time=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});appendMessage(value,time);savedMessages.push({text:value,time});localStorage.setItem(MESSAGE_KEY,JSON.stringify(savedMessages));input.value="";document.getElementById("messages").scrollTop=99999;});
-document.getElementById("chatSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll(".chat-item").forEach(i=>i.style.display=i.textContent.toLowerCase().includes(q)?"flex":"none");});
-document.querySelectorAll(".join-btn").forEach(b=>b.addEventListener("click",()=>b.textContent=b.textContent==="Войти"?"Вы в группе":"Войти"));
-document.querySelectorAll(".buy-btn").forEach(b=>b.addEventListener("click",()=>b.textContent="Скоро"));
+document.querySelectorAll(".chat-item").forEach(item=>item.addEventListener("click",()=>{$("chatPanel").classList.add("open");$("chatList").classList.add("hidden");}));
+$("backChats").addEventListener("click",()=>{$("chatPanel").classList.remove("open");$("chatList").classList.remove("hidden");});
+let messages=[];try{messages=JSON.parse(localStorage.getItem(MESSAGE_KEY)||"[]");}catch{}
+function addMessage(m){const bubble=document.createElement("div");bubble.className="bubble outgoing";bubble.textContent=m.text;const time=document.createElement("small");time.textContent=m.time;bubble.append(time);$("messages").append(bubble);}
+messages.forEach(addMessage);
+$("messageForm").addEventListener("submit",e=>{e.preventDefault();const input=$("messageInput"),value=input.value.trim();if(!value)return;const m={text:value,time:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};messages.push(m);localStorage.setItem(MESSAGE_KEY,JSON.stringify(messages));addMessage(m);input.value="";});
+$("chatSearch").addEventListener("input",e=>{const note=$("chatList").querySelector(".empty-note");if(note)note.textContent=e.target.value?"Чаты не найдены.":"Пока нет чатов. Здесь появятся реальные диалоги после подключения сервера.";});
+document.querySelectorAll(".feed-actions button").forEach(b=>b.addEventListener("click",()=>{b.classList.toggle("selected");const count=b.querySelector("span");if(count){const n=parseInt(count.textContent,10)||0;count.textContent=String(n+(b.classList.contains("selected")?1:-1));}}));
+document.querySelectorAll(".story").forEach(b=>b.addEventListener("click",()=>alert("Истории появятся после подключения сервера VIBEKO.")));
+document.querySelectorAll(".join-btn").forEach(b=>b.addEventListener("click",()=>alert("Каталог сообществ пока демонстрационный. Реальное вступление заработает после запуска сервера.")));
+document.querySelectorAll(".buy-btn").forEach(b=>b.addEventListener("click",()=>alert("Магазин пока демонстрационный. Покупки будут доступны после подключения аккаунтов и платёжной системы.")));
+document.querySelector(".wide-btn").addEventListener("click",()=>alert("Создание сообществ будет доступно после запуска серверной части."));
+$("ownerPanelBtn").addEventListener("click",()=>alert("Панель OWNER будет подключена к серверу в следующем этапе."));
+document.querySelector(".text-btn").addEventListener("click",()=>showView("home"));
+renderAccount();
