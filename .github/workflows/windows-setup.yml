@@ -8,24 +8,42 @@ on:
       - "desktop-electron/**"
       - "package.json"
       - ".github/workflows/windows-setup.yml"
+
+permissions:
+  contents: read
+
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22.16.0
+
       - name: Install dependencies
         run: npm install
+
       - name: Build Windows installer
         run: npm run dist:win
+
+      - name: Verify installer
+        shell: pwsh
+        run: |
+          $installer = Get-Item "release/Vibeko-Setup.exe" -ErrorAction Stop
+          if ($installer.Length -lt 1MB) {
+            throw "Installer file is unexpectedly small."
+          }
+          Write-Host "Created $($installer.FullName) ($($installer.Length) bytes)"
+
       - name: Upload Setup
         uses: actions/upload-artifact@v4
         with:
           name: VIBEKO-Windows-Setup
-          path: release/*.exe
+          path: release/Vibeko-Setup.exe
           if-no-files-found: error
           retention-days: 14
