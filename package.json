@@ -1,0 +1,38 @@
+{
+  "name": "vibeko-desktop",
+  "version": "0.3.0",
+  "private": true,
+  "description": "VIBEKO Windows desktop app",
+  "main": "desktop-electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.vibeko.desktop",
+    "productName": "VIBEKO",
+    "directories": { "output": "release" },
+    "files": [
+      "desktop-electron/**/*",
+      "web/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Vibeko-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VIBEKO",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
