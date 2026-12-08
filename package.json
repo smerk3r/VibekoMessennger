@@ -6,7 +6,7 @@
   "main": "desktop-electron/main.js",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis"
+    "dist:win": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^34.3.0",
@@ -15,15 +15,24 @@
   "build": {
     "appId": "app.vibeko.desktop",
     "productName": "VIBEKO",
-    "directories": { "output": "release" },
+    "directories": {
+      "output": "release"
+    },
     "files": [
       "desktop-electron/**/*",
       "web/**/*",
       "package.json"
     ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
-      "artifactName": "Vibeko-Setup-${version}.${ext}"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Vibeko-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
