@@ -1,6 +1,7 @@
 "use strict";
 const ACCOUNT_KEY="vibeko.account.v3";
 const MESSAGE_KEY="vibeko.messages.v2";
+const CHANNEL_KEY="vibeko.channels.v1";
 const defaults={email:"",username:"",nickname:"",bio:"",theme:"light",language:"ru",notifications:true,registered:false};
 let account={...defaults};
 try{account={...defaults,...JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"{}")};}catch{}
@@ -61,9 +62,32 @@ $("messageForm").addEventListener("submit",e=>{e.preventDefault();const input=$(
 $("chatSearch").addEventListener("input",e=>{const note=$("chatList").querySelector(".empty-note");if(note)note.textContent=e.target.value?"Чаты не найдены.":"Пока нет чатов. Здесь появятся реальные диалоги после подключения сервера.";});
 document.querySelectorAll(".feed-actions button").forEach(b=>b.addEventListener("click",()=>{b.classList.toggle("selected");const count=b.querySelector("span");if(count){const n=parseInt(count.textContent,10)||0;count.textContent=String(n+(b.classList.contains("selected")?1:-1));}}));
 document.querySelectorAll(".story").forEach(b=>b.addEventListener("click",()=>alert("Истории появятся после подключения сервера VIBEKO.")));
-document.querySelectorAll(".join-btn").forEach(b=>b.addEventListener("click",()=>alert("Каталог сообществ пока демонстрационный. Реальное вступление заработает после запуска сервера.")));
+
 document.querySelectorAll(".buy-btn").forEach(b=>b.addEventListener("click",()=>alert("Магазин пока демонстрационный. Покупки будут доступны после подключения аккаунтов и платёжной системы.")));
-document.querySelector(".wide-btn").addEventListener("click",()=>alert("Создание сообществ будет доступно после запуска серверной части."));
+
+let channels=[];try{channels=JSON.parse(localStorage.getItem(CHANNEL_KEY)||"[]");}catch{}
+function renderChannels(){
+ const list=$("channelList");list.replaceChildren();
+ if(!channels.length){const empty=document.createElement("div");empty.className="empty-note";empty.textContent="Каналов пока нет. Создай первый канал.";list.append(empty);return;}
+ channels.forEach(channel=>{
+  const card=document.createElement("article");card.className="channel-card glass";
+  const mark=document.createElement("div");mark.className="channel-mark";mark.textContent=(channel.name[0]||"V").toUpperCase();
+  const copy=document.createElement("div");copy.className="channel-copy";
+  const title=document.createElement("b");title.textContent=channel.name+(channel.badge?"  ✓":"");
+  const desc=document.createElement("span");desc.textContent=channel.description||"Канал VIBEKO";
+  const meta=document.createElement("small");meta.textContent="@"+account.username+" · создан на этом устройстве";
+  copy.append(title,desc,meta);card.append(mark,copy);list.append(card);
+ });
+}
+$("createChannelBtn").addEventListener("click",()=>{
+ const name=prompt("Название канала (до 40 символов):");if(name===null)return;
+ const cleanName=name.trim().slice(0,40);if(cleanName.length<2){alert("Название должно содержать хотя бы 2 символа.");return;}
+ const description=prompt("Описание канала (необязательно):","")||"";
+ const badge=confirm("Добавить декоративную галочку рядом с названием? Она не является официальной проверкой личности.");
+ channels.unshift({id:crypto.randomUUID(),name:cleanName,description:description.trim().slice(0,140),badge,createdAt:new Date().toISOString()});
+ localStorage.setItem(CHANNEL_KEY,JSON.stringify(channels));renderChannels();
+});
+renderChannels();
 $("ownerPanelBtn").addEventListener("click",()=>alert("Панель OWNER будет подключена к серверу в следующем этапе."));
 document.querySelector(".text-btn").addEventListener("click",()=>showView("home"));
 renderAccount();
