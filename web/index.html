@@ -44,11 +44,10 @@
     </section>
 
     <section class="view" id="communitiesView">
-      <div class="page-title"><div class="eyebrow">ТВОИ ЛЮДИ</div><h1>Сообщества<span class="blue-dot">.</span></h1><p>Серверы, каналы и голосовые комнаты.</p></div>
-      <article class="community-card glass"><div class="community-icon purple">✦</div><div class="community-copy"><b>VIBEKO HUB</b><small>1 284 участника · 126 онлайн</small><span>Общение и новости платформы</span></div><button class="join-btn">Войти</button></article>
-      <article class="community-card glass"><div class="community-icon blue">◈</div><div class="community-copy"><b>Minecraft RU</b><small>842 участника · 74 онлайн</small><span>Выживание, PvP и постройки</span></div><button class="join-btn">Войти</button></article>
-      <article class="community-card glass"><div class="community-icon green">⌘</div><div class="community-copy"><b>Gaming Lounge</b><small>509 участников · 32 онлайн</small><span>Ищем тиммейтов и играем вместе</span></div><button class="join-btn">Войти</button></article>
-      <button class="wide-btn">＋ Создать сообщество</button>
+      <div class="page-title"><div class="eyebrow">ТВОИ ЛЮДИ</div><h1>Каналы<span class="blue-dot">.</span></h1><p>Создавай свои каналы и публикуй обновления.</p></div>
+      <button class="wide-btn" id="createChannelBtn">＋ Создать канал</button>
+      <div class="channel-list" id="channelList"><div class="empty-note">Каналов пока нет. Создай первый канал.</div></div>
+      <p class="channel-notice">Каналы этой сборки пока сохраняются на этом устройстве. Общие каналы для всех пользователей появятся после подключения серверной базы данных.</p>
     </section>
 
     <section class="view" id="storeView">
@@ -75,7 +74,7 @@
     <nav class="tabbar glass" aria-label="Основная навигация">
       <button class="tab active" data-tab="home"><span>⌂</span><small>Главная</small></button>
       <button class="tab" data-tab="chats"><span>▢</span><small>Чаты</small><i class="tab-badge">2</i></button>
-      <button class="tab" data-tab="communities"><span>◉</span><small>Комьюнити</small></button>
+      <button class="tab" data-tab="communities"><span>◉</span><small>Каналы</small></button>
       <button class="tab" data-tab="store"><span>▧</span><small>Магазин</small></button>
       <button class="tab" data-tab="profile"><span>◉</span><small>Профиль</small></button>
     </nav>
